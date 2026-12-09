@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bounds include r = 1 and r = k/2. Odd k is allowed, and k = 3 with r = 3/2 reaches the upper bound exactly.",
+      "clause": "parameter-range",
+      "conclusion": "For every permitted pair, the following existential quantifiers require a forbidden hypergraph that satisfies uniformity and the prescribed growth.",
+      "definitions": "The uniformity k is a natural number, equivalent here to an integer at least three. The rational cast (k : ℚ) makes division by two exact.",
+      "dependencies": "The quantifiers use natural and rational arithmetic. Section 5 of the fixed paper supplies both weak inequalities and the threshold k ≥ 3.",
+      "hypotheses": "The three restrictions are 3 ≤ k, 1 ≤ r, and r ≤ (k : ℚ) / 2. Each is stated as an implication antecedent.",
+      "nonvacuity": "Every k ≥ 3 has r = 1 in the interval, and the pair k = 3, r = 3/2 also satisfies every domain restriction.",
+      "quantifiers": "Conjecture 5.1 quantifies universally over k first and r second. The implications delimit the pairs for which a witness is required.",
+      "scope_and_credit": "This is the closed interval in Liu and Dai’s Conjecture 5.1. Their concluding paragraph discusses the adjacent interval above k/2 for odd k separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin m allows m = 0 and isolated vertices. Edgeless and one-edge candidates have eventual extremal count zero, so they cannot meet the positive lower bound.",
+      "clause": "single-forbidden-hypergraph",
+      "conclusion": "The existential conclusion uses a single forbidden object for each allowed pair, with one Turán function attached to it at every host order.",
+      "definitions": "Fin m labels the full finite vertex set. A finite set of finite subsets of Fin m gives the edges of that single simple hypergraph.",
+      "dependencies": "Section 1 gives the vertex and edge set convention. Relabelling a finite vertex set by Fin m preserves uniformity, copies and edge counts.",
+      "hypotheses": "The same F is required to satisfy Uniform k F and ThetaAt k r F. Conjecture 5.1 imposes no connectedness condition or bound on m.",
+      "nonvacuity": "Section 1, Theorem 1.2 supplies a witness at r = 1. At any allowed pair the eventual positive lower bound forces a genuine growth claim.",
+      "quantifiers": "For each permitted pair (k,r), the target asks for a choice of m and one F. These existential witnesses precede the threshold and the universal quantifier over n.",
+      "scope_and_credit": "The one-hypergraph extension belongs to Liu and Dai. Fitch’s Theorem 1.1, as quoted in §1, realizes exponents with finite forbidden families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty edge collection satisfies uniformity. When the carrier has fewer than k vertices it can contain no k-element edge.",
+      "clause": "uniform-simple-edges",
+      "conclusion": "Uniform holds exactly when the edge collection consists of k-element subsets of the vertex set, as in the opening paragraph of §1.",
+      "definitions": "Each edge is a Finset V and all edges form a Finset, so vertices within an edge and edges within the graph occur without multiplicity.",
+      "dependencies": "Lean uses Finset membership and cardinality. Equality between finite subsets gives the usual equality of edges as sets of vertices.",
+      "hypotheses": "The condition e.card = k applies to the edges that are present. The full carrier may include vertices incident with zero edges.",
+      "nonvacuity": "On Fin k the full vertex set gives a k-element edge, and for larger carriers uniform graphs can have several distinct such edges.",
+      "quantifiers": "Uniform checks every member e of the chosen edge collection E. The uniformity parameter k is shared by the forbidden graph and all hosts.",
+      "scope_and_credit": "This is Liu and Dai’s definition of a k-graph in §1, with vertex labels drawn from a finite carrier in the frozen proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n < m then a copy is impossible. For edgeless F and n ≥ m, an injection suffices, so every host contains a copy.",
+      "clause": "copy-and-freeness",
+      "conclusion": "The extremal filter keeps precisely those uniform host edge collections H for which there exists no edge-preserving injection from F.",
+      "definitions": "V ↪ W represents an injective map. Finset.image applies it to each forbidden edge, and membership in H asserts edge preservation.",
+      "dependencies": "The criterion depends on the injective-map definition of a copy in §1. Section 4 explicitly uses the full vertex count in its zero- and one-edge cases.",
+      "hypotheses": "The full vertex sets are Fin m and Fin n in the target. Isolated vertices are therefore part of the injection, and only edges have preservation requirements.",
+      "nonvacuity": "When F has an edge, the empty host edge set admits no copy. Any host with sufficient vertices and all edges of a relabelled F does admit one.",
+      "quantifiers": "Copy asks for one injection on the entire vertex type of F and requires every edge of F to have its image in H. Freeness negates this existential.",
+      "scope_and_credit": "The edge-preserving embedding is the non-induced notion of copy used by Liu and Dai. The target tests it for the single F of Conjecture 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless F on at most n vertices makes the eligible family empty. Section 4 of the paper assigns extremal value zero in exactly that situation.",
+      "clause": "extremal-edge-count",
+      "conclusion": "The natural-number supremum of H.card is the maximum eligible edge count when a host exists and is zero in the empty case.",
+      "definitions": "The outer Finset.univ enumerates edge collections. Filtering by Uniform k H and the negation of Copy F H restricts the collection to F-free k-graphs.",
+      "dependencies": "Finite relabelling preserves host order, edge counts and forbidden copies. The finite enumeration and Nat bottom value implement the paper’s extremal function.",
+      "hypotheses": "The host order is exactly n because its carrier is Fin n, regardless of how many vertices are incident to its edges.",
+      "nonvacuity": "For any F with at least one edge, the empty edge set is an eligible host. Other F-free hosts can contribute positive edge counts to the maximum.",
+      "quantifiers": "For every fixed k,n,F the supremum ranges over all eligible collections of edges on Fin n, so all simple hosts at that exact order are considered.",
+      "scope_and_credit": "Section 1 gives the single-graph extremal definition and the maximum over hosts. Section 4 gives the zero convention used by the frozen README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Section 4 treats edgeless F with n ≥ |V(F)|. An injection into every host then exists and the maximum over the empty eligible family equals zero.",
+      "clause": "empty-maximum",
+      "conclusion": "If filtering removes every host edge collection, the supremum of their edge counts is zero as specified by the frozen manuscript.",
+      "definitions": "Finset.sup in the natural numbers uses the bottom value zero for an empty finset, implementing a total extremal function at all host orders.",
+      "dependencies": "The paper explicitly uses this value in the proof of Proposition 1.3. In Lean the order on ℕ and Finset.sup supply the same convention.",
+      "hypotheses": "The convention is triggered by absence of any uniform F-free host. An empty edge collection viewed as a host still counts as a host when eligible.",
+      "nonvacuity": "The family really can be empty for an edgeless forbidden graph. Its eventual zero value rules that graph out as a Θ witness under the positive lower bound.",
+      "quantifiers": "The default value is applied whenever the eligible host family on the fixed order n is empty, for each k and each fixed forbidden graph F.",
+      "scope_and_credit": "Liu and Dai’s discussion of Proposition 1.3 in §4 supports the convention for degenerate forbidden graphs that also appear in the target domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold can be increased to at least one, so behavior at zero and any finite number of small host orders is immaterial. The end values of r are retained.",
+      "clause": "eventual-two-sided-bounds",
+      "conclusion": "The inequalities bound the same extremal count below by c times n^(k−r) and above by C times n^(k−r), realizing the required Θ growth.",
+      "definitions": "ThetaAt uses real constants and real powers of the natural host order, with the exact rational exponent k − r mapped into the reals.",
+      "dependencies": "The asymptotic interpretation uses the single extremal function of §1 and the Θ equality in Conjecture 5.1, with both inequalities at the same host order.",
+      "hypotheses": "Both constants have explicit strict positivity. The threshold is a natural N and the only restriction on n in the displayed bounds is n ≥ N.",
+      "nonvacuity": "There are arbitrarily large natural n above each possible threshold. The positive coefficient and positive real power for n ≥ 1 rule out an eventual zero function.",
+      "quantifiers": "For the already chosen k,r,F, the definition chooses c,C and N once. Every natural n at least N satisfies both inequalities with those witnesses.",
+      "scope_and_credit": "Liu and Dai ask for two-sided growth of order n^(k−r) in §5. The lower-bound restriction in Proposition 1.3 serves as context for that question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd07dc43cc6db0a24792827869dfd29eee6ebfdfeaff150b2a3cf7e072b763c1",
+  "repository": "lean4human/L4H-20261209-135546-D3B6-LiuDaiRationalTuranExponents",
+  "reviewer_operation": "site-review-gYO5pLxKJsGlmu5UO4sJdRR2TBttKcAIY3nfRKuIZCU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the closed universal parameter range and the existential choice of a single finite simple k-graph in Conjecture 5.1, the uniformity and edge-preserving full-vertex injection in §1, the maximum over free hosts of exact order n and its empty-family value in §4, and the positive eventual bounds for Θ(n^(k−r)). Relabelling both finite carriers preserves each of these conditions. The frozen proposition is the affirmative conjecture, and the separately registered TrureTuring result gives the negation at its included upper endpoint.",
+  "source_digest": "1f85552be266fdce5140c62f96a8d770fbd15898433090724c94889640be1b87",
+  "target_id": "proposition"
+}
