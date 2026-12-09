@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-135546-D3B6-LiuDaiRationalTuranExponents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer \\(k\\ge 3\\) and every rational \\(r\\in[1,k/2]\\), is there a single finite simple \\(k\\)-uniform hypergraph \\(F\\) such that \\(\\operatorname{ex}_k(n,F)=\\Theta(n^{k-r})\\)?\n\nHere \\(\\operatorname{ex}_k(n,F)\\) is the maximum number of edges in an \\(F\\)-free simple \\(k\\)-uniform hypergraph on exactly \\(n\\) vertices.",
+          "title": "Rational Turán exponents of a single uniform hypergraph (Liu–Dai, Conjecture 5.1)",
+          "value": "The conjecture concerns the orders of magnitude obtainable by forbidding a single hypergraph. Fitch’s Theorem 1.1 realizes every rational parameter \\(r\\in[0,k-1]\\) using a finite family of forbidden hypergraphs, and Conjecture 5.1 asks how far the one-hypergraph realization in Theorem 1.2 can extend."
+        },
+        "zh": {
+          "statement": "对于每个整数 \\(k\\ge 3\\) 和每个有理数 \\(r\\in[1,k/2]\\)，是否都存在一个有限简单 \\(k\\)-一致超图 \\(F\\)，使得 \\(\\operatorname{ex}_k(n,F)=\\Theta(n^{k-r})\\)？\n\n这里 \\(\\operatorname{ex}_k(n,F)\\) 表示恰有 \\(n\\) 个顶点且不含 \\(F\\) 的简单 \\(k\\)-一致超图的最大边数。",
+          "title": "单个一致超图的有理图兰指数（Liu–Dai 猜想 5.1）",
+          "value": "这一猜想关心禁用单个超图时能实现哪些图兰数的增长阶。Fitch 的定理 1.1 使用有限个禁用超图实现了区间 \\(r\\in[0,k-1]\\) 内的每个有理数参数。猜想 5.1 探问定理 1.2 的单超图实现能推广到什么范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chang Liu",
+          "Jue Dai"
+        ],
+        "locator": "arXiv:2611.07290v1, §5, Conjecture 5.1 (printed p. 16), with the definitions in §1 (printed p. 1).",
+        "path": "README.md",
+        "prior_credit": "Liu and Dai establish the endpoint r = 1 in Theorem 1.2 and a nonrealizability range above ⌈k/2⌉ for k ≥ 4 in Proposition 1.3. TrureTuring contributors refute the full conjecture at (k, r) = (3, 3/2) in LiuDaiConjecture51Refutation.result.",
+        "revision": "a4a287175dd2fd02bcf3055f694119f008f70f30",
+        "sha256": "1f85552be266fdce5140c62f96a8d770fbd15898433090724c94889640be1b87"
+      },
+      "state": "preparing",
+      "target_digest": "58a5b66d558551f1a2b538b60698c328796c5d93df612cea8527b84bea3a6993"
+    }
+  }
 }
