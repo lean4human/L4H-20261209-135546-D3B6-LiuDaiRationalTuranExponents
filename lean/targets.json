@@ -24,6 +24,30 @@
           "value": "这一猜想关心禁用单个超图时能实现哪些图兰数的增长阶。Fitch 的定理 1.1 使用有限个禁用超图实现了区间 \\(r\\in[0,k-1]\\) 内的每个有理数参数。猜想 5.1 探问定理 1.2 的单超图实现能推广到什么范围。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper proves the lower endpoint r = 1 in Theorem 1.2. The upper endpoint is included even for odd k. The whole-vertex copy definition handles isolates and Section 4 supplies the empty maximum convention.",
+        "correspondence": {
+          "conclusion": "The positive proposition requires, for each pair, a single finite simple forbidden hypergraph yielding eventual upper and lower bounds of order n^(k−r).",
+          "correspondence": "Relabelling the forbidden vertices and host vertices as Fin m and Fin n preserves injective copies and edge counts. The scoped constants and threshold give the standard two-sided asymptotic equality.",
+          "definitions": "The opening paragraph of §1 defines the edge-set model, copies by vertex injections and the maximum over F-free hosts. Section 4 evaluates the empty-family extremal case as zero.",
+          "hypotheses": "The Lean binders use k : ℕ subject to 3 ≤ k and r : ℚ subject to 1 ≤ r ≤ (k : ℚ) / 2. The witness must satisfy the same k-uniformity as each host.",
+          "reviewer": "site-review-gYO5pLxKJsGlmu5UO4sJdRR2TBttKcAIY3nfRKuIZCU",
+          "scope": "The frozen target covers the whole of Conjecture 5.1 including both endpoints. The residual classification in §1 and the odd-k adjacent interval in §5 have separate locations.",
+          "source_statement": "Liu and Dai’s arXiv:2611.07290v1, §5, Conjecture 5.1 on printed p. 16 asks for a single forbidden k-graph at every integer k ≥ 3 and rational r in the closed interval [1,k/2]."
+        },
+        "dependencies": "The source correspondence uses §1, the empty-host discussion in §4, and Conjecture 5.1 in §5 of the fixed paper. The formal target uses finite edge sets, injective maps and real powers from Mathlib.",
+        "domains": "The uniformities and vertex counts are natural numbers, parameters r are rational, the forbidden and host graphs are finite simple k-graphs, and comparison constants are positive reals.",
+        "evidence": {
+          "audit_sha256": "8eeffc893f4f6abc111baa3a5b5136e564c3ca998e6b7362684fb43d15db36ba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd07dc43cc6db0a24792827869dfd29eee6ebfdfeaff150b2a3cf7e072b763c1"
+        },
+        "nonvacuity": "The range contains r = 1 for each k ≥ 3 and has the admissible pair (3,3/2). The eventual lower bound is positive at every n ≥ max(N,1), so a witness must yield genuine growth from one fixed forbidden graph.",
+        "preparer": "site-publication-a4a287175dd2fd02bcf3055f694119f008f70f30",
+        "reviewer": "site-review-gYO5pLxKJsGlmu5UO4sJdRR2TBttKcAIY3nfRKuIZCU",
+        "source_sha256": "1f85552be266fdce5140c62f96a8d770fbd15898433090724c94889640be1b87",
+        "target_digest": "58a5b66d558551f1a2b538b60698c328796c5d93df612cea8527b84bea3a6993"
+      },
       "source": {
         "authors": [
           "Chang Liu",
@@ -35,7 +59,7 @@
         "revision": "a4a287175dd2fd02bcf3055f694119f008f70f30",
         "sha256": "1f85552be266fdce5140c62f96a8d770fbd15898433090724c94889640be1b87"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "58a5b66d558551f1a2b538b60698c328796c5d93df612cea8527b84bea3a6993"
     }
   }
