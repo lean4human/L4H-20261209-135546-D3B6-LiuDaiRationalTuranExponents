@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer \\(k\\ge 3\\) and every rational \\(r\\in[1,k/2]\\)",
+      "id": "parameter-range",
+      "lean_fragment": "∀ k : ℕ, 3 ≤ k → ∀ r : ℚ, 1 ≤ r → r ≤ (k : ℚ) / 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is there a single finite simple \\(k\\)-uniform hypergraph \\(F\\) such that \\(\\operatorname{ex}_k(n,F)=\\Theta(n^{k-r})\\)?",
+      "id": "single-forbidden-hypergraph",
+      "lean_fragment": "∃ m : ℕ, ∃ F : Finset (Finset (Fin m)), LiuDaiRationalTuranExponents.Uniform k F ∧ LiuDaiRationalTuranExponents.ThetaAt k r F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every edge is a \\(k\\)-element vertex set.",
+      "id": "uniform-simple-edges",
+      "lean_fragment": "def LiuDaiRationalTuranExponents.Uniform {V : Type*} (k : ℕ) (E : Finset (Finset V)) : Prop :=\n  ∀ e ∈ E, e.card = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy of \\(F\\) is an injection from its entire vertex set, including isolated vertices, that sends each edge to a host edge. A host is \\(F\\)-free if it contains no such copy.",
+      "id": "copy-and-freeness",
+      "lean_fragment": "def LiuDaiRationalTuranExponents.Copy {V W : Type*} [DecidableEq W] (F : Finset (Finset V))\n    (H : Finset (Finset W)) : Prop :=\n  ∃ f : V ↪ W, ∀ e ∈ F, e.image f ∈ H\n\n/-- Maximum edge count of a free uniform host, with value zero for an empty family. -/\nnoncomputable def LiuDaiRationalTuranExponents.extremal {m : ℕ} (k n : ℕ) (F : Finset (Finset (Fin m))) : ℕ := by\n  classical\n  exact (univ.filter (fun H : Finset (Finset (Fin n)) =>\n    LiuDaiRationalTuranExponents.Uniform k H ∧ ¬LiuDaiRationalTuranExponents.Copy F H)).sup card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here \\(\\operatorname{ex}_k(n,F)\\) is the maximum number of edges in an \\(F\\)-free simple \\(k\\)-uniform hypergraph on exactly \\(n\\) vertices.",
+      "id": "extremal-edge-count",
+      "lean_fragment": "noncomputable def LiuDaiRationalTuranExponents.extremal {m : ℕ} (k n : ℕ) (F : Finset (Finset (Fin m))) : ℕ := by\n  classical\n  exact (univ.filter (fun H : Finset (Finset (Fin n)) =>\n    LiuDaiRationalTuranExponents.Uniform k H ∧ ¬LiuDaiRationalTuranExponents.Copy F H)).sup card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximum is taken to be zero when the family of admissible hosts is empty.",
+      "id": "empty-maximum",
+      "lean_fragment": "noncomputable def LiuDaiRationalTuranExponents.extremal {m : ℕ} (k n : ℕ) (F : Finset (Finset (Fin m))) : ℕ := by\n  classical\n  exact (univ.filter (fun H : Finset (Finset (Fin n)) =>\n    LiuDaiRationalTuranExponents.Uniform k H ∧ ¬LiuDaiRationalTuranExponents.Copy F H)).sup card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same \\(F\\) must work for all sufficiently large integers \\(n\\). Specifically, there must exist real \\(c,C>0\\) and an integer \\(N\\ge 0\\) such that \\(c n^{k-r}\\le \\operatorname{ex}_k(n,F)\\le C n^{k-r}\\) for every integer \\(n\\ge N\\).",
+      "id": "eventual-two-sided-bounds",
+      "lean_fragment": "def LiuDaiRationalTuranExponents.ThetaAt {m : ℕ} (k : ℕ) (r : ℚ) (F : Finset (Finset (Fin m))) : Prop :=\n  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ N : ℕ, ∀ n ≥ N,\n    c * (n : ℝ) ^ (((k : ℚ) - r : ℚ) : ℝ) ≤ (LiuDaiRationalTuranExponents.extremal k n F : ℝ) ∧\n      (LiuDaiRationalTuranExponents.extremal k n F : ℝ) ≤ C * (n : ℝ) ^ (((k : ℚ) - r : ℚ) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a4a287175dd2fd02bcf3055f694119f008f70f30",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses Conjecture 5.1 as one proposition. It asks for a finite simple forbidden witness at each allowable pair and expands Θ as eventual two-sided bounds for its extremal function.",
+      "credit": "Chang Liu and Jue Dai propose Conjecture 5.1 and establish r = 1 in Theorem 1.2. TrureTuring contributors supply the separate refutation at k = 3 and r = 3/2 in the registered result.",
+      "motivation": "Fitch’s theorem realizes rational exponents by forbidding finite families of uniform hypergraphs. Liu and Dai ask which of those exponents are realizable when one hypergraph is forbidden.",
+      "statement": "For every integer \\(k\\ge 3\\) and every rational \\(r\\in[1,k/2]\\), is there a single finite simple \\(k\\)-uniform hypergraph \\(F\\) such that \\(\\operatorname{ex}_k(n,F)=\\Theta(n^{k-r})\\)?\n\nHere \\(\\operatorname{ex}_k(n,F)\\) is the maximum number of edges in an \\(F\\)-free simple \\(k\\)-uniform hypergraph on exactly \\(n\\) vertices.",
+      "title": "Rational Turán exponents of a single uniform hypergraph (Liu–Dai, Conjecture 5.1)"
+    },
+    "zh": {
+      "contribution": "冻结目标固定猜想 5.1 的肯定命题，为每组允许的参数量化一个有限简单禁用超图，并将图兰数的 Θ 阶展开为最终同时成立的双边不等式。",
+      "credit": "猜想 5.1 由 Chang Liu 和 Jue Dai 提出，定理 1.2 给出端点 r = 1 的实现。TrureTuring 贡献者的固定声明在 k = 3、r = 3/2 处否证该猜想。",
+      "motivation": "Fitch 的定理通过禁止有限超图族实现有理指数。刘、戴研究只禁止单个一致超图时，哪些有理指数仍可实现。",
+      "statement": "对于每个整数 \\(k\\ge 3\\) 和每个有理数 \\(r\\in[1,k/2]\\)，是否都存在一个有限简单 \\(k\\)-一致超图 \\(F\\)，使得 \\(\\operatorname{ex}_k(n,F)=\\Theta(n^{k-r})\\)？\n\n这里 \\(\\operatorname{ex}_k(n,F)\\) 表示恰有 \\(n\\) 个顶点且不含 \\(F\\) 的简单 \\(k\\)-一致超图的最大边数。",
+      "title": "单个一致超图的有理图兰指数（Liu–Dai 猜想 5.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-135546-D3B6-LiuDaiRationalTuranExponents",
+  "review_scope": {
+    "boundary_cases": "The paper proves the lower endpoint r = 1 in Theorem 1.2. The upper endpoint is included even for odd k. The whole-vertex copy definition handles isolates and Section 4 supplies the empty maximum convention.",
+    "correspondence": {
+      "conclusion": "The positive proposition requires, for each pair, a single finite simple forbidden hypergraph yielding eventual upper and lower bounds of order n^(k−r).",
+      "correspondence": "Relabelling the forbidden vertices and host vertices as Fin m and Fin n preserves injective copies and edge counts. The scoped constants and threshold give the standard two-sided asymptotic equality.",
+      "definitions": "The opening paragraph of §1 defines the edge-set model, copies by vertex injections and the maximum over F-free hosts. Section 4 evaluates the empty-family extremal case as zero.",
+      "hypotheses": "The Lean binders use k : ℕ subject to 3 ≤ k and r : ℚ subject to 1 ≤ r ≤ (k : ℚ) / 2. The witness must satisfy the same k-uniformity as each host.",
+      "reviewer": "site-review-gYO5pLxKJsGlmu5UO4sJdRR2TBttKcAIY3nfRKuIZCU",
+      "scope": "The frozen target covers the whole of Conjecture 5.1 including both endpoints. The residual classification in §1 and the odd-k adjacent interval in §5 have separate locations.",
+      "source_statement": "Liu and Dai’s arXiv:2611.07290v1, §5, Conjecture 5.1 on printed p. 16 asks for a single forbidden k-graph at every integer k ≥ 3 and rational r in the closed interval [1,k/2]."
+    },
+    "dependencies": "The source correspondence uses §1, the empty-host discussion in §4, and Conjecture 5.1 in §5 of the fixed paper. The formal target uses finite edge sets, injective maps and real powers from Mathlib.",
+    "domains": "The uniformities and vertex counts are natural numbers, parameters r are rational, the forbidden and host graphs are finite simple k-graphs, and comparison constants are positive reals.",
+    "nonvacuity": "The range contains r = 1 for each k ≥ 3 and has the admissible pair (3,3/2). The eventual lower bound is positive at every n ≥ max(N,1), so a witness must yield genuine growth from one fixed forbidden graph.",
+    "preparer": "site-publication-a4a287175dd2fd02bcf3055f694119f008f70f30",
+    "reviewer": "site-review-gYO5pLxKJsGlmu5UO4sJdRR2TBttKcAIY3nfRKuIZCU",
+    "source_sha256": "1f85552be266fdce5140c62f96a8d770fbd15898433090724c94889640be1b87",
+    "target_digest": "58a5b66d558551f1a2b538b60698c328796c5d93df612cea8527b84bea3a6993"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chang Liu",
+      "Jue Dai"
+    ],
+    "locator": "arXiv:2611.07290v1, §5, Conjecture 5.1 (printed p. 16), with the definitions in §1 (printed p. 1).",
+    "path": "README.md",
+    "prior_credit": "Liu and Dai establish the endpoint r = 1 in Theorem 1.2 and a nonrealizability range above ⌈k/2⌉ for k ≥ 4 in Proposition 1.3. TrureTuring contributors refute the full conjecture at (k, r) = (3, 3/2) in LiuDaiConjecture51Refutation.result.",
+    "revision": "a4a287175dd2fd02bcf3055f694119f008f70f30",
+    "sha256": "1f85552be266fdce5140c62f96a8d770fbd15898433090724c94889640be1b87"
+  },
+  "source_digest": "1f85552be266fdce5140c62f96a8d770fbd15898433090724c94889640be1b87",
+  "sources": {
+    "README.md": {
+      "sha256": "1f85552be266fdce5140c62f96a8d770fbd15898433090724c94889640be1b87"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Algebra.Group.Fin.Basic\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Logic.Equiv.Fintype\n\nopen Finset\n\n/-- A simple hypergraph on the entire carrier is represented by a finite set of edges. -/\ndef LiuDaiRationalTuranExponents.Uniform {V : Type*} (k : ℕ) (E : Finset (Finset V)) : Prop :=\n  ∀ e ∈ E, e.card = k\n\n/-- A non-induced copy preserves edges and is injective on the whole vertex type. -/\ndef LiuDaiRationalTuranExponents.Copy {V W : Type*} [DecidableEq W] (F : Finset (Finset V))\n    (H : Finset (Finset W)) : Prop :=\n  ∃ f : V ↪ W, ∀ e ∈ F, e.image f ∈ H\n\n/-- Maximum edge count of a free uniform host, with value zero for an empty family. -/\nnoncomputable def LiuDaiRationalTuranExponents.extremal {m : ℕ} (k n : ℕ) (F : Finset (Finset (Fin m))) : ℕ := by\n  classical\n  exact (univ.filter (fun H : Finset (Finset (Fin n)) =>\n    LiuDaiRationalTuranExponents.Uniform k H ∧ ¬LiuDaiRationalTuranExponents.Copy F H)).sup card\n\n/-- Eventual two-sided bounds with positive real constants. -/\ndef LiuDaiRationalTuranExponents.ThetaAt {m : ℕ} (k : ℕ) (r : ℚ) (F : Finset (Finset (Fin m))) : Prop :=\n  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∃ N : ℕ, ∀ n ≥ N,\n    c * (n : ℝ) ^ (((k : ℚ) - r : ℚ) : ℝ) ≤ (LiuDaiRationalTuranExponents.extremal k n F : ℝ) ∧\n      (LiuDaiRationalTuranExponents.extremal k n F : ℝ) ≤ C * (n : ℝ) ^ (((k : ℚ) - r : ℚ) : ℝ)\n\n/-- Liu–Dai Conjecture 5.1, with finite vertex sets relabelled as Fin m. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k → ∀ r : ℚ, 1 ≤ r → r ≤ (k : ℚ) / 2 →\n    ∃ m : ℕ, ∃ F : Finset (Finset (Fin m)), LiuDaiRationalTuranExponents.Uniform k F ∧ LiuDaiRationalTuranExponents.ThetaAt k r F\n",
+    "state": "preparing",
+    "target_digest": "58a5b66d558551f1a2b538b60698c328796c5d93df612cea8527b84bea3a6993"
+  },
+  "target_id": "proposition"
+}
